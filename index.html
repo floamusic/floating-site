@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLOATING by Fløa — a recent moment, remembered differently</title>
-<meta name="description" content="FLOATING is a capture-first memory instrument. It keeps the last minute of what it hears: capture a moment or step back to one you missed, shape how it is remembered, place it into atmosphere. Two looks, Classic and Cassette. AU and VST3 beta for macOS and Windows.">
+<meta name="description" content="FLOATING is a capture-first memory instrument. It keeps the last minute of what it hears: capture a moment, step back to one you missed or drop in a sound you already have; shape how it is remembered, place it into atmosphere. Two looks, Classic and Cassette. AU and VST3 beta for macOS, VST3 beta for Windows.">
 <link rel="canonical" href="https://floamusic.github.io/floating-site/">
 <meta property="og:url" content="https://floamusic.github.io/floating-site/">
 <meta name="theme-color" content="#050506">
@@ -15,16 +15,17 @@
 /* Images and the film come from jsDelivr's copy of this site, pinned to one commit: it answers where GitHub
    Pages stalls, and the files can be cached for good. If jsDelivr fails, the same file comes from here. */
 (function () {
-  var CDN = 'https://cdn.jsdelivr.net/gh/floamusic/floating-site@5171745fc6cb4672ef6ddef4de0415eacdd4ea3f/';
-  function local(v) { return v && v.split(CDN).join(''); }
+  var CDN = /https:\/\/cdn\.jsdelivr\.net\/gh\/floamusic\/floating-site@[0-9a-f]{40}\//g;
+  function local(v) { return v && v.replace(CDN, ''); }
   window.siteLocal = local;
   document.addEventListener('error', function (e) {
     var t = e.target, box = t && t.parentNode;
     if (!t || !/^(IMG|SOURCE)$/.test(t.tagName) || !box) return;
     var els = box.tagName === 'PICTURE' || box.tagName === 'VIDEO' ? box.querySelectorAll('source, img') : [t];
     Array.prototype.forEach.call(els, function (el) {
-      if (el.srcset && el.srcset.indexOf(CDN) >= 0) el.srcset = local(el.srcset);
-      if (el.getAttribute('src') && el.getAttribute('src').indexOf(CDN) >= 0) el.src = local(el.getAttribute('src'));
+      if (el.srcset && local(el.srcset) !== el.srcset) el.srcset = local(el.srcset);
+      var src = el.getAttribute('src');
+      if (src && local(src) !== src) el.src = local(src);
     });
     if (box.tagName === 'VIDEO') {
       var resume = !box.paused;          // play() was pressed: keep playing from the site's copy
@@ -34,11 +35,11 @@
   }, true);
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 <link rel="preload" href="assets/fonts/ShareTechMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="FLOATING by Fløa">
-<meta property="og:description" content="A recent moment, remembered differently. A capture-first memory instrument for AU and VST3 that keeps the last minute of what it hears.">
+<meta property="og:description" content="A recent moment, remembered differently. Capture the last minute or drop in audio. Reshape it as Memory, place it in space and print it back into your session.">
 <meta property="og:image" content="https://floamusic.github.io/floating-site/assets/img/cassette-hero-wide-1600.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -84,12 +85,12 @@
     <div class="wrap hero-copy">
       <p class="hero-mark">FLOATING<span class="by">Memory instrument · by Fløa</span></p>
       <h1>A recent moment, remembered differently.</h1>
-      <p class="sub">Capture what you just played, or step back through the last minute to what you missed. Shape how it is remembered, place it into atmosphere, print it back. Audio Unit and VST3, for macOS and Windows.</p>
+      <p class="sub">Capture what you just played, step back through the last minute to what you missed, or drop in a sound you already have. Shape how it is remembered, place it into atmosphere, print it back. Audio Unit and VST3 for macOS. VST3 for Windows.</p>
       <div class="hero-cta">
         <a class="btn" href="#get">Download the beta</a>
         <a class="btn ghost" href="#watch">Watch the demo</a>
       </div>
-      <p class="hero-new"><span class="pip" aria-hidden="true"></span>New in <span data-latest-version>v0.6.0</span> — look back through the last minute</p>
+      <p class="hero-new"><span class="pip" aria-hidden="true"></span>New in <span data-latest-version>v0.7.0</span> — Dream, direct audio drops and Print Ahead</p>
     </div>
   </section>
 
@@ -98,7 +99,7 @@
     <div class="wrap">
       <h2>Catch it after it happens.</h2>
       <div class="text">
-        <p class="lede">FLOATING keeps the last minute of what it hears. When something good goes by, press Capture: it becomes a Memory you can reshape, place in space and print back into your session. Pressed too late? Step back through the minute and find it. The original stays untouched.</p>
+        <p class="lede">FLOATING keeps the last minute of what it hears. When something good goes by, press Capture: it becomes a Memory you can reshape, place in space and print back into your session. Pressed too late? Step back through the minute and find it. Already have the sound? Drop the file on FLOATING and fit an eligible loop to the project tempo at its original pitch.</p>
       </div>
 
       <ol class="flow">
@@ -113,6 +114,7 @@
         <div><dt>Tape</dt><dd>The phrase as a tape: backwards, slower, faster.</dd><dd class="ladder">REV · SLOW · 1X · FAST · FAST+</dd></div>
         <div><dt>Stretch</dt><dd>Slices moving back, standing still or pushing forward.</dd><dd class="ladder">REV · FREEZE · FWD · DRIVE</dd></div>
         <div><dt>Choir</dt><dd>Octaves around the Memory, moving in time with it.</dd><dd class="ladder">BODY · BODY+ · GLOW</dd></div>
+        <div><dt>Dream</dt><dd>The phrase retold: its eighths in a new order, on the bars.</dd><dd class="ladder">MIRROR · PAIRS · AWAKE · DRIFT · DEEP · FRAGMENT</dd></div>
       </dl>
       <p class="more small muted">FREE plays out of time; SYNC captures a musical division and keeps every control on the bar. The <a href="https://github.com/floamusic/floating-site/releases/latest/download/FLOATING-Manual-latest.pdf">four-page manual</a> has the rest.</p>
     </div>
@@ -150,7 +152,7 @@
     <div class="wrap">
       <div class="looks-head">
         <h2>Two looks, one instrument.</h2>
-        <p>Same controls, same sound, same project — only the face changes. Pick it in the ••• menu; it stays on your computer, and Classic stays exactly as it was.</p>
+        <p>Same controls, same sound, same project — only the face changes. Pick it in the ••• menu; it stays on your computer.</p>
       </div>
 
       <div class="switch" role="tablist" aria-label="Choose a look">
@@ -163,9 +165,9 @@
         <figure>
           <picture>
             <source type="image/avif" sizes="(max-width: 1120px) 100vw, 1120px"
-                    srcset="https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-cassette.avif 1920w, https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-cassette@2x.avif 2880w">
-          <img class="shot" id="cassette-shot" src="https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-cassette.jpg"
-               srcset="https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-cassette.jpg 1920w, https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-cassette@2x.jpg 2880w"
+                    srcset="https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-cassette.avif 1920w, https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-cassette@2x.avif 2880w">
+          <img class="shot" id="cassette-shot" src="https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-cassette.jpg"
+               srcset="https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-cassette.jpg 1920w, https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-cassette@2x.jpg 2880w"
                sizes="(max-width: 1120px) 100vw, 1120px" width="1920" height="1200" loading="lazy" decoding="async"
                alt="The cassette look: a paper label with the Memory in the window between two hubs, the title written by hand — choir, glow — Capture held, side A FREE, the five knobs on the body and Atmosphere at 55 percent in the trapezoid at the bottom.">
           </picture>
@@ -176,13 +178,13 @@
         <figure>
           <picture>
             <source type="image/avif" sizes="(max-width: 1120px) 100vw, 1120px"
-                    srcset="https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-classic.avif 1920w, https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-classic@2x.avif 2880w">
-          <img class="shot" id="classic-shot" src="https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-classic.jpg"
-               srcset="https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-classic.jpg 1920w, https://cdn.jsdelivr.net/gh/floamusic/floating-site@914e7c045b07c5f58203badaf0109632383f6aaf/assets/img/look-classic@2x.jpg 2880w"
+                    srcset="https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-classic.avif 1920w, https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-classic@2x.avif 2880w">
+          <img class="shot" id="classic-shot" src="https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-classic.jpg"
+               srcset="https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-classic.jpg 1920w, https://cdn.jsdelivr.net/gh/floamusic/floating-site@5583656ede00cf2c528025201162513fb003d802/assets/img/look-classic@2x.jpg 2880w"
                sizes="(max-width: 1120px) 100vw, 1120px" width="1920" height="1200" loading="lazy" decoding="async"
-               alt="The classic look in the same state: the Memory across the full-width Horizon with its Focus, Capture held, FREE, Memory Mode on Choir, Shape at GLOW and Atmosphere at 55 percent.">
+               alt="The classic look in the same state: the Memory across the full-width Horizon with its Focus under a pane of glass, the knobs lit along their dot scales, Capture held, FREE, Memory Mode on Choir, Shape at GLOW and Atmosphere at 55 percent.">
           </picture>
-          <figcaption>Classic · the same Memory, the same settings</figcaption>
+          <figcaption>Classic · glass · the same Memory, the same settings</figcaption>
         </figure>
       </div>
       </div>
@@ -215,8 +217,8 @@
   <section id="get">
     <div class="wrap">
       <div class="text">
-        <h2>Download FLOATING <span data-latest-version>v0.6.0</span></h2>
-        <p>Free, no account, no key. It is a beta and it is unsigned, so your system asks once whether you meant to open it — the install guides walk through exactly that, and list what is known to be missing on each platform.</p>
+        <h2>Download FLOATING <span data-latest-version>v0.7.0</span></h2>
+        <p>Free, no account, no key. Both beta builds are unsigned. The install guides cover the macOS warning and where to put the Windows plug-in.</p>
       </div>
 
       <div class="dl-grid">
@@ -349,7 +351,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="mono">FLOATING · by Fløa · <span data-latest-version>v0.6.0</span></span>
+    <span class="mono">FLOATING · by Fløa · <span data-latest-version>v0.7.0</span></span>
     <span class="mono"><a href="changelog.html">Changelog</a> · <a href="install-macos.html">macOS install</a> · <a href="install-windows.html">Windows install</a></span>
     <span class="mono">Also by Fløa: <a href="/music/">Music</a></span>
   </div>

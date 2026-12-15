@@ -791,12 +791,17 @@ ol.flow { padding: 0; }
 .modes {
   margin: clamp(30px, 4vw, 44px) 0 18px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   border-top: 1px solid var(--line);
 }
-.modes > div { padding: 20px 26px 4px 0; }
-.modes > div + div { padding-left: 26px; border-left: 1px solid var(--line-soft); }
+.modes > div { padding: 20px 22px 4px 0; }
+.modes > div + div { padding-left: 22px; border-left: 1px solid var(--line-soft); }
+@media (max-width: 1040px) and (min-width: 761px) {
+  .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modes > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .modes > div:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+}
 .modes dt { font: 400 20px/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
 .modes dd { margin: 0 0 10px; color: #d7d2ca; font-size: 15px; }
 .modes dd.ladder { font: 12px/1.5 var(--mono); letter-spacing: 0.1em; color: var(--accent); }

@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 </head>
 <body>
 
@@ -46,7 +46,7 @@
       <p class="eyebrow">Changelog</p>
       <h1>What changed</h1>
       <p class="lede text">Every FLOATING release, newest first.</p>
-      <p class="small muted text">These are the release notes themselves, read from GitHub when the page loads — so this list cannot fall behind the downloads. If the request fails or JavaScript is off, the releases published up to <span data-latest-version>v0.6.0</span> are below.</p>
+      <p class="small muted text">These are the release notes themselves, read from GitHub when the page loads — so this list cannot fall behind the downloads. If the request fails or JavaScript is off, the releases published up to <span data-latest-version>v0.7.0</span> are below.</p>
     </div>
 
     <!-- STATIC FALLBACK. This is what a reader sees with no JavaScript, or when
@@ -54,6 +54,27 @@
          rather than a spinner. The script replaces it wholesale on success;
          when a release goes out, this block is what needs updating by hand. -->
     <div id="releases">
+
+      <article class="rel">
+        <header class="rel-head">
+          <h2>v0.7.0</h2>
+          <span class="rel-date">15 December 2026</span>
+        </header>
+        <div class="rel-body">
+          <ul>
+            <li><strong>Dream, a fourth Memory Mode.</strong> Play the loop’s eighth notes in a new order while the bar stays on the grid. Shape chooses MIRROR, PAIRS, AWAKE, DRIFT, DEEP or FRAGMENT. Click the name of a shuffle or press R on Shape for a different order at the next loop. Option-click (Alt-click on Windows) restores the first order. Dream always plays in SYNC, and saved projects keep their existing Memory Modes and automation.</li>
+            <li><strong>Drop to Memory.</strong> Drop a WAV, AIFF, FLAC or MP3 onto FLOATING to hold it as a Memory. Splice drops work too. Up to 10 seconds come in at a time, and ◀◀ / ▶▶ walk through the file while its source is available. The held piece is saved with the project.</li>
+            <li><strong>Fit to Sync.</strong> A file already in whole bars at the project tempo can land on the grid directly. For other eligible drops in 4/4, click FIT TO SYNC to match the project tempo while preserving pitch. REFIT lets you choose another available bar length. After a tempo change, click FIT TO SYNC again to reuse the last length if it still fits, or choose another. Each fit starts from the original audio.</li>
+            <li><strong>Edit Focus with the mouse.</strong> Drag outside the selection to draw a new Focus, inside it to move it, or grab either edge to resize it. Double-click to select the whole Memory. In SYNC the edits follow the grid.</li>
+            <li><strong>Print Ahead.</strong> FLOATING prepares a WAV as the Memory plays. Wait for DRAG TO TRACK, then drag it into your session. Edits to the sound prepare a fresh print. The WAV joins your Prints folder when you start dragging. Use ••• → Show prints to find your files.</li>
+            <li><strong>Memory Horizon tour and help.</strong> The five-step tour shows how to Capture or Drop and introduces the Horizon. Replay it in the current look, including with the Cassette tape pulled out. Hover over the Horizon’s controls for help that follows the source and what ◆ has kept.</li>
+            <li><strong>Choir Rate reads from the source.</strong> In FREE and SYNC, 1X is the original speed. Hover over Rate or its readout for the reminder.</li>
+            <li><strong>Classic and Cassette.</strong> Classic adds a glass Focus lens, dot scales and a Capture light behind glass. Cassette gains LED ladders. Both looks have clearer Drop and Fit messages and put the version and menu in the same bottom row.</li>
+            <li><strong>Stretch in SYNC is smoother.</strong> Stretch crossfades at real slice jumps in either direction, removing the pulse at continuous slice boundaries.</li>
+            <li><strong>Synced Memories keep their timing on reload.</strong> Fixed a case where reopening a project in Live could restore the audio but lose its position on the grid.</li>
+          </ul>
+        </div>
+      </article>
 
       <article class="rel">
         <header class="rel-head">
@@ -210,7 +231,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="mono">FLOATING · by Fløa · <span data-latest-version>v0.6.0</span></span>
+    <span class="mono">FLOATING · by Fløa · <span data-latest-version>v0.7.0</span></span>
     <span class="mono"><a href="index.html">Home</a> · <a href="updates.html">Updates</a></span>
   </div>
 </footer>
@@ -331,6 +352,11 @@
       if (!Array.isArray(list) || !list.length) return;
       var live = list.filter(function (r) { return !r.draft; });
       if (!live.length) return;
+      // A cached API response can predate the release bundled with this page.
+      var published = document.querySelector('#releases .rel-head h2').textContent.trim();
+      var tag = live[0].tag_name || '';
+      if (!/^v\d+\.\d+\.\d+$/.test(tag) ||
+          tag.localeCompare(published, 'en', { numeric: true }) < 0) return;
 
       var html = live.map(function (r) {
         var title = esc(r.tag_name || r.name || '');

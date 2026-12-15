@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLOATING — Windows install guide (beta)</title>
-<meta name="description" content="How to install the FLOATING beta on Windows: extracting the VST3, where to copy it, why there is no SmartScreen prompt, and what is known to be untested on this build.">
+<meta name="description" content="How to install the FLOATING beta on Windows: extracting the VST3, where to copy it, how to verify the download, and where to find printed WAV files.">
 <link rel="canonical" href="https://floamusic.github.io/floating-site/install-windows.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FLOATING — Windows install guide (beta)">
-<meta property="og:description" content="How to install the FLOATING beta on Windows: extracting the VST3, where to copy it, why there is no SmartScreen prompt, and what is known to be untested on this build.">
+<meta property="og:description" content="How to install the FLOATING beta on Windows: extracting the VST3, where to copy it, how to verify the download, and where to find printed WAV files.">
 <meta property="og:image" content="https://floamusic.github.io/floating-site/assets/img/cassette-hero-wide-1600.jpg">
 <meta property="og:url" content="https://floamusic.github.io/floating-site/install-windows.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
     <div class="doc-head">
       <p class="eyebrow">Beta · Windows</p>
       <h1>Install guide — Windows</h1>
-      <p class="lede text">FLOATING <span data-latest-version>v0.6.0</span>, VST3 format, Windows x64.</p>
+      <p class="lede text">FLOATING <span data-latest-version>v0.7.0</span>, VST3 format, Windows x64.</p>
       <p class="small muted text">This is a beta build — not signed, not yet through a full installer. That’s expected, not a mistake on your end.</p>
     </div>
 
@@ -63,32 +63,37 @@
       </li>
     </ol>
 
-    <h2>About the security prompt you <em>won’t</em> see</h2>
-    <p>Unlike some other platforms, Windows doesn’t require VST3 plug-ins to be signed, and SmartScreen only gates programs you <em>launch</em> directly — a plug-in loaded by your DAW isn’t launched the same way, so there’s no “unblock” step to hunt for here. The only prompt you may see is the standard UAC permission request from writing into Program Files, which is about the folder, not about FLOATING itself.</p>
+    <h2>Before you open your DAW</h2>
+    <p>The ZIP contains the plug-in folder. There is no installer to run. This beta is unsigned. If you see a security warning, check the download source and compare the file’s SHA256 hash with the release using the steps below.</p>
 
     <h2>Confirm it’s installed</h2>
     <p>Open your DAW, force a plug-in rescan if it doesn’t appear automatically, and look for FLOATING among the VST3 audio effects, under Floaudio (check your DAW’s own scan log if it doesn’t show up).</p>
 
+    <p>If your DAW reports a missing <code>MSVCP140.dll</code>, <code>VCRUNTIME140.dll</code> or <code>VCRUNTIME140_1.dll</code> file, install the <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170">Microsoft Visual C++ Redistributable (x64)</a>, then reopen your DAW and rescan.</p>
+
     <h2>New in this build</h2>
     <ul>
-      <li><strong>Look back.</strong> FLOATING now keeps the last minute of what it heard. With a Memory held, ◀◀ and ▶▶ in the Horizon’s header step through it — phrase by phrase in FREE, a whole Memory on the grid in SYNC. Page Up / Page Down do the same.</li>
-      <li><strong>PUT ON GRID.</strong> Captured in FREE, then switched to SYNC? If the last minute heard that moment on the grid, press PUT ON GRID and it goes on the grid, with the Focus you drew.</li>
-      <li><strong>◆ keeps a piece.</strong> Press ◆ to keep what you hear, search on, and press ◆ to switch back. It also switches between two Focus areas of one Memory.</li>
-      <li><strong>PRESENT.</strong> Hold the word PRESENT under Mix to hear only your track; a short click keeps it on.</li>
-      <li><strong>Both looks.</strong> On the cassette, ◀◀ and ▶▶ sit under the reels, BACK on the label tells how far back you are, and ◆ is written on the third TITLE line.</li>
-      <li>A new FLOATING starts with Mix at 100%. In Ableton Live, dropping the VST3 onto an empty area now makes an audio track. In SYNC, a print is always a whole number of bars.</li>
+      <li><strong>Dream, a fourth Memory Mode.</strong> Your loop’s eighth notes in another order, on the bars. Shape picks how, from clear orders to musical shuffles; click the shuffle’s name for another. Dream always plays in SYNC.</li>
+      <li><strong>Drop a sound in.</strong> Drag an audio file (WAV, AIFF, FLAC or MP3) onto FLOATING, from Splice too: it becomes the held Memory. A file of whole bars at your tempo goes on the grid; ◀◀ and ▶▶ walk on through a longer one.</li>
+      <li><strong>A new look: glass.</strong> In the Classic look the Focus is a pane of glass and the knobs light along a scale of dots. The Cassette look gains a ladder of small lights.</li>
+      <li><strong>Fit to Sync.</strong> Click FIT TO SYNC for an eligible drop. REFIT offers other bar lengths.</li>
+      <li><strong>Focus and Horizon.</strong> Drag inside Focus to move it or at its edges to trim. Replay tour opens in the current look. Hover over the Horizon’s controls for help.</li>
+      <li><strong>Print Ahead.</strong> Wait for DRAG TO TRACK, then drag the prepared WAV.</li>
+      <li><strong>Choir Rate.</strong> 1X is the original speed in FREE and SYNC.</li>
+      <li><strong>Show prints.</strong> ••• → Show prints opens the folder with every print, the newest selected.</li>
+      <li>Stretch in SYNC is smoother: no more faint pulse on every 16th. Projects saved before Dream keep their Memory Mode automation.</li>
     </ul>
-    <p>Earlier Windows work still applies: the Cassette look (••• menu), FREE | SYNC, <strong>Ctrl-click Capture</strong> brings back the Memory your last Capture replaced, and keyboard navigation works — Tab moves through the panel and the arrow keys change values. This build was checked by hand in Ableton on Windows, in both looks.</p>
+    <p>Earlier Windows work still applies: look back through the last minute with ◀◀ ▶▶, ◆ to keep a piece, PRESENT, PUT ON GRID, the Cassette look (••• menu), FREE | SYNC, <strong>Ctrl-click Capture</strong> brings back the Memory your last Capture replaced, and keyboard navigation works — Tab moves through the panel and the arrow keys change values.</p>
 
     <h2>Verify what you downloaded (optional)</h2>
     <p>Every release carries a <a href="https://github.com/floamusic/floating-site/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>. In PowerShell, from the folder you downloaded into:</p>
     <p class="path">Get-FileHash FLOATING-Windows-latest-beta.zip -Algorithm SHA256</p>
     <p>Compare the <code>Hash</code> it prints against the line for that filename in <code>SHA256SUMS.txt</code>. PowerShell prints it in capitals and the file lists it in lower case; that difference does not matter.</p>
 
-    <h2>Known issues on this beta</h2>
+    <h2>Where prints go</h2>
     <div class="warning">
-      <h4>Print / Drag has not been tested on Windows</h4>
-      <p>Print writes a WAV and drags it into the session. That path is exercised on macOS but has not yet been run on Windows, so the folder it writes to — <code>&lt;User Music Directory&gt;\FLOATING\Prints\</code> — and the drag itself are unverified here. If you try it, tell me what happened either way.</p>
+      <h4>Print / Drag</h4>
+      <p>Wait for DRAG TO TRACK and drag the WAV into your session. Published files are under <code>&lt;User Music Directory&gt;\FLOATING\Prints\</code>.</p>
     </div>
 
     <h2>Uninstall</h2>
@@ -107,7 +112,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="mono">FLOATING · by Fløa · <span data-latest-version>v0.6.0</span></span>
+    <span class="mono">FLOATING · by Fløa · <span data-latest-version>v0.7.0</span></span>
     <span class="mono"><a href="index.html">Home</a> · <a href="changelog.html">Changelog</a> · <a href="install-macos.html">macOS install</a></span>
   </div>
 </footer>
