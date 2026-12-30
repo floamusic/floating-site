@@ -55,7 +55,7 @@
       <li><strong>An Apple Silicon Mac (M1 or later).</strong> FLOATING is Apple Silicon only — Intel Macs are not supported, and support is not planned. The installer will decline to run on an Intel Mac rather than install something that won’t load.</li>
       <li>Ableton Live, Logic, or any other AU / VST3 host</li>
     </ul>
-    <p>To check which Mac you have: <strong>Apple menu → About This Mac</strong>. Anything listing an <em>Apple M1/M2/M3/M4</em> chip is Apple Silicon; anything listing an <em>Intel</em> processor cannot run FLOATING.</p>
+    <p>Open <strong>Apple menu → About This Mac</strong>. Look for an Apple M-series chip (M1 or later). FLOATING cannot run on an Intel Mac.</p>
 
     <h2>1. Run the installer</h2>
     <p>Double-click <code>FLOATING-macOS-latest-beta.pkg</code>.</p>
@@ -139,17 +139,12 @@
 
     <h2>New in this build</h2>
     <ul>
-      <li><strong>Dream, a fourth Memory Mode.</strong> Your loop’s eighth notes in another order, on the bars. Shape picks how, from clear orders to musical shuffles; click the shuffle’s name for another. Dream always plays in SYNC.</li>
-      <li><strong>Drop a sound in.</strong> Drag an audio file (WAV, AIFF, FLAC or MP3) onto FLOATING, from Splice too: it becomes the held Memory. A file of whole bars at your tempo goes on the grid; ◀◀ and ▶▶ walk on through a longer one.</li>
-      <li><strong>A new look: glass.</strong> In the Classic look the Focus is a pane of glass and the knobs light along a scale of dots. The Cassette look gains a ladder of small lights.</li>
-      <li><strong>Fit to Sync.</strong> Click FIT TO SYNC for an eligible drop. REFIT offers other bar lengths.</li>
-      <li><strong>Focus and Horizon.</strong> Drag inside Focus to move it or at its edges to trim. Replay tour opens in the current look. Hover over the Horizon’s controls for help.</li>
-      <li><strong>Print Ahead.</strong> Wait for DRAG TO TRACK, then drag the prepared WAV.</li>
-      <li><strong>Choir Rate.</strong> 1X is the original speed in FREE and SYNC.</li>
-      <li><strong>Show prints.</strong> ••• → Show prints opens the folder with every print, the newest selected.</li>
-      <li>Stretch in SYNC is smoother: no more faint pulse on every 16th. Projects saved before Dream keep their Memory Mode automation.</li>
+      <li><strong>Window size.</strong> Open ••• → View. Choose Classic or Cassette and set the window to 100%, 125% or 150%. New windows remember your choice.</li>
+      <li><strong>Focus and Keep.</strong> Drag to preview the length. After keeping a Focus with ◆, edit it and hover over ◆ to see the other selection.</li>
+      <li><strong>Listening.</strong> Hold PRESENT to hear the input alone. Look for INPUT ONLY under Mix.</li>
+      <li><strong>Print Ahead.</strong> A four-bar print can finish inside a one-bar DAW loop. Wait for DRAG TO TRACK. Check the duration next to WAV READY and drag the WAV into your session.</li>
     </ul>
-    <p>Earlier work still applies: look back through the last minute with ◀◀ ▶▶, ◆ to keep a piece, PRESENT, PUT ON GRID, the Cassette look (••• menu), FREE | SYNC, prints that start where the loop starts, the first-run tour (replayable from the corner menu), keyboard access across both AU and VST3, and the Command-click recovery gesture.</p>
+    <p>For a quick walkthrough in either look, choose ••• → Replay tour. To recover the Memory your last Capture replaced, Command-click Capture.</p>
 
     <h2>Verify what you downloaded (optional)</h2>
     <p>Every release carries a <code>SHA256SUMS.txt</code>. Download it into the same folder as the installer — <a href="https://github.com/floamusic/floating-site/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> — then:</p>
@@ -193,7 +188,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="mono">FLOATING · by Fløa · <span data-latest-version>v0.7.0</span></span>
+    <span class="mono">FLOATING · by Fløa · <span data-latest-version>v0.7.1</span></span>
     <span class="mono"><a href="index.html">Home</a> · <a href="changelog.html">Changelog</a> · <a href="install-windows.html">Windows install</a></span>
   </div>
 </footer>
